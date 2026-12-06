@@ -42,7 +42,7 @@ An **offline Android English wordbook** you build yourself. Type words in by han
 
 ## Basis of this wiki
 
-Every number, rule, and date here was checked against the actual code of `hanjoongcho/vocabook` `origin/main` (commit `2de4619`) and the GitHub release data as of 2026-12-06. Where code and wiki disagree, the code wins.
+Every number, rule, and date here was checked against the actual code of `hanjoongcho/vocabook` `origin/main` and the GitHub release data as of 2026-12-06. The code was read at commit `2de4619`; the later `a7e758a` on `main` only changes the README, so the code is the same. Where code and wiki disagree, the code wins.
 
 - Repository: <https://github.com/hanjoongcho/vocabook>
 - Issues: <https://github.com/hanjoongcho/vocabook/issues>

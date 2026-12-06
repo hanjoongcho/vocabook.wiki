@@ -42,7 +42,7 @@
 
 ## 이 위키의 기준
 
-모든 수치·규칙·날짜는 2026-12-06 기준 `hanjoongcho/vocabook` `origin/main`(커밋 `2de4619`)의 실제 코드와 GitHub 릴리스 데이터를 직접 확인해 작성했습니다. 코드와 위키가 어긋나면 코드가 기준입니다.
+모든 수치·규칙·날짜는 2026-12-06 기준 `hanjoongcho/vocabook` `origin/main`의 실제 코드와 GitHub 릴리스 데이터를 직접 확인해 작성했습니다. 코드는 커밋 `2de4619`에서 확인했고, 그 뒤 `main`에 올라온 `a7e758a`는 README 문서 변경뿐이라 코드 내용은 같습니다. 코드와 위키가 어긋나면 코드가 기준입니다.
 
 - 저장소: <https://github.com/hanjoongcho/vocabook>
 - 이슈: <https://github.com/hanjoongcho/vocabook/issues>
