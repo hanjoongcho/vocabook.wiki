@@ -1,0 +1,49 @@
+[한국어](Home) | **English**
+
+# vocabook Wiki
+
+An **offline Android English wordbook** you build yourself. Type words in by hand or import them in bulk from a CSV file, group them into decks, and learn them with flashcards that speak and with multiple-choice or spelling quizzes. A spaced repetition schedule (SRS) decides when each word comes back and shows it in **Today's review** on the home screen, and the **study stats** dashboard shows how much you studied recently, your accuracy, and your streak. There is no server, no account, and no network: every word and study record stays in a Room DB on the device. On-screen text follows the device language and switches between Korean and English.
+
+| Item | Value |
+| --- | --- |
+| Latest release | [v0.3.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.3.0) (versionCode 4, 2026-12-06) |
+| Package | `me.blog.korn123.vocabook` |
+| Minimum Android | Android 8.0 (API 26) |
+| Stack | Kotlin 2.4.21 · Jetpack Compose · MVVM · Room |
+| License | GPL-3.0 |
+| Repository | [hanjoongcho/vocabook](https://github.com/hanjoongcho/vocabook) |
+
+## What you can do
+
+- **Deck management** — create several decks, rename them, or delete them. On first launch the app seeds a sample deck with 10 essential English words.
+- **Word CRUD** — add a term, meaning, example, and memo, and switch each word between `Memorized` and `Needs review`.
+- **CSV import and export** — move a whole deck in and out in `word,meaning,example,memo` format, with Korean and English header aliases accepted.
+- **Flashcards** — tap a card to flip it in 3D, and hear the pronunciation through the Android system TTS.
+- **Two quizzes** — multiple choice on the meaning, or spelling the word from its meaning. A question answered with a hint does not count toward the score.
+- **Missed words and focused review** — words you miss, plus words you mark `Review again`, gather in one list and come back as up to 10 questions.
+- **Spaced repetition and Today's review** — each word's next review is scheduled on a `1 → 3 → 7 → 14 → 30 → 60` day ladder, and the home screen shows what is due today.
+- **Study stats dashboard** — daily study volume for the last 7 or 30 days, overall and last-7-day accuracy, day streak, and memorized ratio per deck.
+- **Korean and English UI** — follows the device language, and on Android 13 and later you can also pick a per-app language.
+
+## Wiki contents
+
+| Page | What it covers |
+| --- | --- |
+| [Study Guide](Study-Guide) | Deck management, adding words, CSV import and export, flashcards and TTS pronunciation, multiple-choice and spelling quizzes, missed words and focused review, Today's review, study stats, language settings |
+| [SRS & Stats Rules](SRS-and-Stats-Rules) | Review interval steps, the date boundary, spelling grading and hint policy, how streak, accuracy, and memorized ratio are computed |
+| [Architecture & Database](Architecture-and-Database) | Tech stack, repository and package layout with layer rules, manual DI, Room DB v1→v4 tables and migrations, test strategy, build and CI |
+| [Release History](Release-History) | Release tags, dates, and highlights from `v0.0.1` to `v0.3.0` |
+
+## Download
+
+- The latest APK is available as `app-release.apk` on [Releases](https://github.com/hanjoongcho/vocabook/releases/latest). The first release is [v0.0.1](https://github.com/hanjoongcho/vocabook/releases/tag/v0.0.1).
+- Releases ship as SemVer `v*` tags; pushing a tag makes GitHub Actions run the unit tests and a signed release build, then attach the APK to the GitHub Release.
+- The minimum supported version is Android 8.0 (API 26). You can also open the repository in Android Studio and press `Run`, or build a debug APK with `./gradlew assembleDebug`.
+
+## Basis of this wiki
+
+Every number, rule, and date here was checked against the actual code of `hanjoongcho/vocabook` `origin/main` (commit `2de4619`) and the GitHub release data as of 2026-12-06. Where code and wiki disagree, the code wins.
+
+- Repository: <https://github.com/hanjoongcho/vocabook>
+- Issues: <https://github.com/hanjoongcho/vocabook/issues>
+- Releases: <https://github.com/hanjoongcho/vocabook/releases>
