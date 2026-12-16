@@ -6,9 +6,17 @@ This page walks through what the app actually does, screen by screen. The rules 
 
 ## 1. First launch
 
-- On first launch the app creates an **기초 필수 영단어** (essential basic words) deck with **10** sample words (`apple`, `book`, `water`, `friend`, `school`, `happy`, `travel`, `morning`, `music`, `family`).
-- The deck name comes from a string resource (`sample_deck_name`) and follows the device language, while the sample meanings and memos are study content and stay in Korean.
-- The sample is seeded only when the database is created. It does not come back unless you uninstall and reinstall, so you can delete the whole deck if you do not want it.
+- On first launch **100 elementary starter words** are seeded as **four** themed decks so the app is usable right away. Each deck holds 25 words, and the deck names come from string resources that follow the device language (`starter_deck_animals_nature`, `starter_deck_school_family`, `starter_deck_food_home`, `starter_deck_actions_colors_feelings`).
+
+| Deck | Words | Examples |
+| --- | --- | --- |
+| Animals & Nature (`동물과 자연`) | 25 | `cat`, `bird`, `tree` |
+| School & Family (`학교와 가족`) | 25 | `teacher`, `family`, `friend` |
+| Food & Home (`음식과 집`) | 25 | `apple`, `water`, `house` |
+| Actions, Colors & Feelings (`동작 · 색 · 마음`) | 25 | `run`, `blue`, `happy` |
+
+- Meanings are in Korean, examples in English, and each memo is a one-line note on what children trip over (plurals, past tense). They are study content, so both languages hold the same text; only the deck names follow the device language. All 100 spellings are different.
+- The starter decks are seeded **once**. A fresh install gets them when the database is created, and an existing install fills in only the decks it is missing the first time the app opens. Once the flag (`SharedPreferences` `vocabook_prefs` / `starter_decks_100_seeded`) is on, deleting a starter deck or renaming it does not bring it back on the next launch. Delete the deck if you do not want it.
 
 ## 2. Home screen
 
@@ -16,6 +24,7 @@ From top to bottom the home screen shows these cards.
 
 | Card | What it shows | Tapping it |
 | --- | --- | --- |
+| Learner profile | A 48dp round avatar and `%1$s's wordbook`, or `Set up your learner profile` · `Add a photo and a name` before registering | The learner profile dialog |
 | My progress | `%1$d words in total` · `%1$d words memorized` · progress `%` | — |
 | Study stats | `%1$d-day streak · %2$d%% accuracy` | The study stats dashboard |
 | Today's review | `%1$d words due for review`, or `Nothing to review today` when 0 | `Start review` opens Today's review flashcards |
@@ -23,9 +32,19 @@ From top to bottom the home screen shows these cards.
 | Study all words | The word count across every deck | Pick an answer type, then flashcards or a quiz |
 | My decks | Each deck's `%1$d words`, `%1$d memorized`, and progress | The deck detail screen |
 
+- The app name and tagline at the top and the learner profile card are always shown.
 - The `Today's review` card appears when there is at least one word, and the `Missed words` card when there are words or waiting misses.
 - The answer type you pick under `Study all words` (`Multiple choice` / `Spelling`) is stored on the device and kept after restarting the app.
 - The study stats card is always shown, even with no records yet.
+
+### Learner profile (photo · name)
+
+- There is one profile, because the wordbook is for one learner. Tap the card at the top of the home screen to open the `Learner profile` dialog with a name field and `Choose photo` (`Change photo` once a photo is set), `Remove photo`, and `Crop & adjust` buttons. Nothing is applied until you press `Save`.
+- The photo comes from the Android photo picker (`PickVisualMedia`), so the app asks for no storage permission and reads only the photo you pick.
+- Picking a photo opens the `Adjust your photo` dialog right away. Drag to move it, pinch to zoom (1–4×), and the area inside the white circle is what lands in the round avatar (the four corners outside the circle are cut and shown darker). `Reset` returns to the starting position and `Apply` updates the preview. While the photo is being read, a progress indicator takes the place of the preview.
+- On save, that square is scaled into a **512×512 JPEG** in app-internal storage (`filesDir/vocabook_profile/`). The source is read at a long edge of `1536px` first, so a 4× zoom still comes close to the original pixels and uses less memory. Changing or removing the photo deletes the previous file (deleting the original photo leaves the profile photo alone).
+- With a name set the home card reads `Jiu's wordbook`, and the quiz result title and praise line and the flashcard completion screen address you by name (`Jiu, perfect! …`). Clearing the name brings back `Set up your learner profile` and the generic wording.
+- Saving reports `Profile saved`; if the photo cannot be read, the name is saved alone and the app says the previous photo is still in use. The name and photo stay on the device and are never sent anywhere.
 
 ## 3. Deck management
 
@@ -51,6 +70,18 @@ From top to bottom the home screen shows these cards.
 - Each word row also shows when it is next due: `Review today` if the date has passed, otherwise `Review in %1$d days`.
 - The row's more (⋮) menu offers `Edit` and `Delete`; deleting goes through a confirmation dialog.
 - Editing a word's content leaves its review schedule untouched. The schedule changes only when you rate the word on a flashcard or in a quiz.
+
+### Filling from clipboard JSON
+
+- Copy one JSON object like the line below from a chat or translation app, then open **Add word**: the term, meaning, example, and memo fields are pre-filled.
+
+  ```json
+  {"word": "resilient", "meaning": "able to bounce back", "example": "She is resilient.", "memo": "adjective"}
+  ```
+
+- A Markdown code block around the JSON (three backticks, with or without a `json` label) is stripped first. `word` and `meaning` must be non-empty strings; `example` and `memo` stay empty when they are missing. Anything else — plain text, an array, JSON without the required keys, or a JSON object with extra text after it — is ignored silently and the dialog opens with empty fields as before.
+- The clipboard is read only when adding a new word, never when **editing** an existing one, so the values you are editing are not overwritten. Only when the fill worked does a single `Filled from clipboard JSON` line appear above the fields; clearing or changing the values works as usual.
+- On Android 12 and later the clipboard can be read only while the app is on screen, so it is read once as the dialog opens, and the system may show its own “pasted” notice once. What is read never leaves the device.
 
 ## 5. CSV import and export
 
@@ -86,7 +117,8 @@ From top to bottom the home screen shows these cards.
 - **`Play pronunciation`** reads the term with the Android system TTS. The language is fixed to English (`Locale.US`) because that is the study target, and the rate is slightly slow at `0.9`. On a device without TTS the app says it cannot play English pronunciation.
 - **`Got it`** stores the word as memorized, and **`Review again`** sends it back to needs-review. Both move on to the next card and reschedule the word.
 - Words marked `Review again` also go into the missed words list.
-- After the last card the app reports that the flashcard round is finished, returns to the screen you came from, and adds the cards viewed and the newly memorized count to that day's study record.
+- After the last card the screen becomes a completion screen (`Flashcards complete` / `Jiu, all done!`) that reports `You went through all %1$d cards` and `%1$d words newly learned` (hidden when 0) and says `Great work today!`. **`Go through again`** starts the same round over, and `Home` leaves.
+- The completion screen is where that day's study record gets the cards viewed and the newly memorized count. With a learner name and photo registered, the name is shown above it.
 
 ## 7. Quizzes
 
@@ -111,7 +143,7 @@ Pick `Multiple choice` or `Spelling` under `Answer type` on the home screen or a
 
 ### Result screen
 
-- After the last question the result screen shows the number correct, the accuracy percentage, and an encouraging line, with `Try again` starting a fresh round.
+- After the last question the result screen shows the number correct, the accuracy percentage, and an encouraging line, with `Try again` starting a fresh round. With a learner name registered the title reads `Jiu, here are your results` and the encouraging line addresses you by name too.
 - There are three encouraging lines. If every scored answer was correct: `Perfect! You knew every word.` If the only non-scoring answers were hinted correct ones: `You spelled them all correctly. Try without hints next time?` Otherwise: `Nice work! A little more review will help.`
 - If any question used a hint, the screen adds `%1$d questions answered with a hint didn't count toward your score` (with the actual count).
 - Both answer types share the same result screen.
@@ -146,7 +178,7 @@ A word that was released after a correct answer comes back on the list if you mi
 
 - The `Today's review` card on the home screen shows how many words are due. It counts words whose due date (that day's midnight) has arrived.
 - `Start review` puts those words into a flashcard session **ordered by the earliest due time**.
-- Each `Got it` / `Review again` immediately sets the next review date. After the last card the app reports that today's review is finished and returns home.
+- Each `Got it` / `Review again` immediately sets the next review date. After the last card the same completion screen as flashcards appears with the cards viewed, the newly memorized count, and `Great work today!` (`Jiu, great work today!` once a name is registered), and `Home` leaves. Today's review has no `Go through again` button.
 - Missing a day does not lose the target: a word that became due stays due until you review it.
 - How the interval grows and shrinks is laid out in [SRS & Stats Rules](SRS-and-Stats-Rules).
 
@@ -179,6 +211,14 @@ Open it from the `Study stats` card on the home screen. The screen title is `Stu
 | `wrong_answers` | Missed words (one row per word) |
 | `study_logs` | Daily study summary (one row per date) |
 
-- Only the quiz answer type is kept in `SharedPreferences` (`vocabook_settings` / `quiz_input_mode`).
-- Uninstalling the app deletes the DB and the settings together. There is no built-in backup yet, so export any deck you want to keep with `Export CSV`.
+- Values that are not part of those tables — the quiz answer type and the learner profile — live in `SharedPreferences` and app-internal files.
+
+| Storage | Key | What it holds |
+| --- | --- | --- |
+| `SharedPreferences` `vocabook_settings` | `quiz_input_mode` | The chosen answer type (`MULTIPLE_CHOICE` / `SPELLING`) |
+| `SharedPreferences` `vocabook_prefs` | `learner_name` · `learner_photo_path` | The learner name and the path of the profile photo file |
+| `SharedPreferences` `vocabook_prefs` | `starter_decks_100_seeded` | Whether the four starter decks have already been checked and filled (seed once) |
+| App-internal storage `filesDir/vocabook_profile/` | — | The cropped profile photo (512×512 JPEG) |
+
+- Uninstalling the app deletes the DB, the settings, and the profile photo together. There is no built-in backup yet, so export any deck you want to keep with `Export CSV`.
 - Table definitions and migrations are in [Architecture & Database](Architecture-and-Database).
