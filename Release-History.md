@@ -16,7 +16,7 @@
 | [v0.7.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.7.0) | 8 | 2026-12-16 12:37 | 4 | Opening the add-word dialog pre-fills it from a JSON object on the clipboard (`{"word","meaning","example","memo"}`). `ClipboardWordParser` also reads JSON wrapped in a code block, ignores a JSON object followed by extra text, and is not consulted when editing an existing word. **Current latest release.** | [#16](https://github.com/hanjoongcho/vocabook/pull/16) |
 
 - All eight releases attach `app-release.apk` (12.5\~12.7 MB).
-- Release notes use GitHub's auto-generated form, so the PR titles are the change list. v0.4.0 is the exception: its feature commits reached `main` first and the PR `#12` merge commit landed afterwards, so its notes carry only the `Full Changelog` link.
+- Release notes use GitHub's auto-generated form, so the PR titles are the change list. v0.4.0 is the exception: the tag was pushed on the pull-request branch that carried the version-bump commit, and PR `#12` was merged into `main` afterwards, so its notes carry only the `Full Changelog` link.
 - From v0.2.0 the tag's `versionName` default is the plain `0.2.0` form. The v0.1.0 tag alone carries the `v` prefix (`v0.1.0`), which was corrected in v0.2.0.
 
 ## Timeline at a glance
