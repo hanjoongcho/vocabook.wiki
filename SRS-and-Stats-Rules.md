@@ -4,7 +4,7 @@
 
 This page lays out, with numbers and examples, **when the app shows a word again**, **how an answer is graded**, and **how the study stats are counted**. The rules live in pure Kotlin with no Android dependency (`domain/ReviewScheduler.kt`, `domain/SpellingRules.kt`, `domain/StudyStats.kt`), and the UI only draws their results.
 
-The rules were checked against the code of `v0.7.0` (2026-12-16, commit `d4cb1c4`). The `domain/` rule files have not changed since `v0.3.0`, so the starter decks, learner profile, and clipboard JSON added in `v0.4.0`\~`v0.7.0` leave every calculation below as it is.
+The rules were checked against the code of `v0.7.0` (2026-12-16, commit `d4cb1c4`). The rules on this page (review intervals, grading, hints, missed words, stats) have stood since `v0.3.0`, so the starter decks, learner profile, and clipboard JSON added in `v0.4.0`\~`v0.7.0` do not change any calculation below.
 
 ## 1. How the schedule is computed
 
