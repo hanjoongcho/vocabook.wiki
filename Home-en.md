@@ -6,7 +6,7 @@ An **offline Android English wordbook** you build yourself. Type words in by han
 
 | Item | Value |
 | --- | --- |
-| Latest release | [v0.3.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.3.0) (versionCode 4, 2026-12-06) |
+| Latest release | [v0.7.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.7.0) (versionCode 8, 2026-12-16) |
 | Package | `me.blog.korn123.vocabook` |
 | Minimum Android | Android 8.0 (API 26) |
 | Stack | Kotlin 2.4.21 · Jetpack Compose · MVVM · Room |
@@ -32,7 +32,7 @@ An **offline Android English wordbook** you build yourself. Type words in by han
 | [Study Guide](Study-Guide) | Deck management, adding words, CSV import and export, flashcards and TTS pronunciation, multiple-choice and spelling quizzes, missed words and focused review, Today's review, study stats, language settings |
 | [SRS & Stats Rules](SRS-and-Stats-Rules) | Review interval steps, the date boundary, spelling grading and hint policy, how streak, accuracy, and memorized ratio are computed |
 | [Architecture & Database](Architecture-and-Database) | Tech stack, repository and package layout with layer rules, manual DI, Room DB v1→v4 tables and migrations, test strategy, build and CI |
-| [Release History](Release-History) | Release tags, dates, and highlights from `v0.0.1` to `v0.3.0` |
+| [Release History](Release-History) | Release tags, dates, and highlights from `v0.0.1` to `v0.7.0` |
 
 ## Download
 
