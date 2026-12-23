@@ -1,12 +1,15 @@
 [한국어](Home) | **English**
 
-# vocabook Wiki
+# VocaBook (vocabook) Wiki
+
+> **This wiki is a reading mirror.** The canonical documents (the single source of truth) live in the repository under [`docs/`](https://github.com/hanjoongcho/vocabook/tree/main/docs). Where the wiki and the repository documents disagree, the repository documents win.
 
 An **offline Android English wordbook** you build yourself. Type words in by hand or import them in bulk from a CSV file, group them into decks, and learn them with flashcards that speak and with multiple-choice or spelling quizzes. A spaced repetition schedule (SRS) decides when each word comes back and shows it in **Today's review** on the home screen, and the **study stats** dashboard shows how much you studied recently, your accuracy, and your streak. Register a learner photo and name and the home screen, quiz results, and flashcard completion screen address you by name. There is no server, no account, and no network: every word and study record stays in a Room DB on the device, and the profile stays in on-device `SharedPreferences` and app-internal storage. On-screen text follows the device language and switches between Korean and English.
 
 | Item | Value |
 | --- | --- |
-| Latest release | [v0.7.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.7.0) (versionCode 8, 2026-12-16) |
+| Latest release | [v0.10.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.10.0) (versionCode 11, 2026-12-23) |
+| App name | `VocaBook` (English) · `단어장` (Korean) |
 | Package | `me.blog.korn123.vocabook` |
 | Minimum Android | Android 8.0 (API 26) |
 | Stack | Kotlin 2.4.21 · Jetpack Compose · MVVM · Room |
@@ -29,12 +32,12 @@ An **offline Android English wordbook** you build yourself. Type words in by han
 
 ## Wiki contents
 
-| Page | What it covers |
-| --- | --- |
-| [Study Guide](Study-Guide) | The four starter decks seeded on first launch, the home screen and learner profile (name, photo cropping), deck management, adding words and clipboard JSON autofill, CSV import and export, flashcards and TTS pronunciation, multiple-choice and spelling quizzes, missed words and focused review, Today's review, study stats, language settings |
-| [SRS & Stats Rules](SRS-and-Stats-Rules) | Review interval steps, the date boundary, spelling grading and hint policy, how streak, accuracy, and memorized ratio are computed |
-| [Architecture & Database](Architecture-and-Database) | Tech stack, repository and package layout with layer rules, manual DI, Room DB v1→v4 tables and migrations, starter-deck seeding and `SharedPreferences` (answer type, learner profile), 198 tests, build and CI |
-| [Release History](Release-History) | Release tags, dates, and highlights from `v0.0.1` to `v0.7.0` |
+| Page | Canonical document | What it covers |
+| --- | --- | --- |
+| [Study Guide](Study-Guide) | [`docs/study-guide.en.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/study-guide.en.md) | The four starter decks seeded on first launch, the home screen and learner profile (name, photo cropping), deck management, adding words and clipboard JSON autofill, CSV import and export, flashcards and TTS pronunciation, multiple-choice and spelling quizzes, missed words and focused review, Today's review, study stats, language settings |
+| [SRS & Stats Rules](SRS-and-Stats-Rules) | [`docs/srs-and-stats-rules.en.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/srs-and-stats-rules.en.md) | Review interval steps, the date boundary, spelling grading and hint policy, how streak, accuracy, and memorized ratio are computed |
+| [Architecture & Database](Architecture-and-Database) | [`docs/architecture.en.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/architecture.en.md) | Tech stack, repository and package layout with layer rules, manual DI, Room DB v1→v4 tables and migrations, starter-deck seeding and `SharedPreferences` (answer type, learner profile), 198 tests, build and CI |
+| [Release History](Release-History) | [`docs/release-history.en.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/release-history.en.md) | Release tags, dates, and highlights from `v0.0.1` to `v0.10.0` |
 
 ## Download
 
@@ -44,7 +47,7 @@ An **offline Android English wordbook** you build yourself. Type words in by han
 
 ## Basis of this wiki
 
-Every number, rule, and date here was checked against the actual code of `hanjoongcho/vocabook` `origin/main` and the GitHub release data as of 2026-12-16. The code was read at commit `d4cb1c4`, the commit the `v0.7.0` release points at (the same commit as `origin/main`, `versionCode` 8, 198 JVM tests). Where code and wiki disagree, the code wins.
+This wiki is a reading mirror that summarises the canonical documents in the repository's `docs/` directory. Every number, rule, and date here follows the code and repository documents of `hanjoongcho/vocabook` `origin/main` (commit `2ee2ff9`, `v0.10.0`, `versionCode` 11, 198 JVM tests) and the GitHub release data as of 2026-12-23. Where the wiki and a repository document disagree, the repository document wins.
 
 - Repository: <https://github.com/hanjoongcho/vocabook>
 - Issues: <https://github.com/hanjoongcho/vocabook/issues>

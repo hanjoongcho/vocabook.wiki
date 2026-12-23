@@ -1,12 +1,15 @@
 **한국어** | [English](Home-en)
 
-# vocabook 위키
+# 단어장 (vocabook) 위키
+
+> **이 위키는 열람용 미러입니다.** 정본(SSOT)은 저장소의 [`docs/`](https://github.com/hanjoongcho/vocabook/tree/main/docs) 문서이며, 이 위키와 저장소 문서가 다르면 저장소 문서가 기준입니다.
 
 직접 만드는 **오프라인 안드로이드 영어 단어장**입니다. 단어를 손으로 입력하거나 CSV로 한꺼번에 가져와 단어장(덱)별로 모으고, TTS 발음이 붙은 플래시카드와 4지선다·스펠링 퀴즈로 외웁니다. 복습 주기(SRS)가 단어마다 다시 볼 날을 정해 홈의 **오늘의 복습**으로 알려 주고, **학습 통계** 대시보드에서 최근 학습량·정답률·연속 학습일을 확인합니다. 학습자 사진과 이름을 등록하면 홈·퀴즈 결과·플래시카드 완료 화면이 그 이름으로 말을 걸어 줍니다. 서버·계정·네트워크가 없고, 단어와 학습 기록이 모두 기기 안 Room DB에, 프로필은 기기 안 `SharedPreferences`와 앱 내부 파일에 남습니다. 화면 문구는 기기 언어 설정에 따라 한국어와 영어로 바뀝니다.
 
 | 항목 | 내용 |
 | --- | --- |
-| 최신 릴리스 | [v0.7.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.7.0) (versionCode 8, 2026-12-16) |
+| 최신 릴리스 | [v0.10.0](https://github.com/hanjoongcho/vocabook/releases/tag/v0.10.0) (versionCode 11, 2026-12-23) |
+| 앱 이름 | 한국어 `단어장` · 영어 `VocaBook` |
 | 패키지 | `me.blog.korn123.vocabook` |
 | 지원 버전 | Android 8.0 (API 26) 이상 |
 | 기술 스택 | Kotlin 2.4.21 · Jetpack Compose · MVVM · Room |
@@ -29,12 +32,12 @@
 
 ## 위키 목차
 
-| 페이지 | 내용 |
-| --- | --- |
-| [학습 가이드](학습-가이드) | 처음 실행 때 만들어지는 기초 단어장 4권, 홈 화면과 학습자 프로필(이름·사진 크롭), 단어장 관리, 단어 추가와 클립보드 JSON 채우기, CSV 가져오기·내보내기, 플래시카드와 TTS 발음, 4지선다·스펠링 퀴즈, 오답 노트와 집중 복습, 오늘의 복습, 학습 통계, 언어 설정 |
-| [SRS 복습 및 통계 규칙](SRS-복습-및-통계-규칙) | 복습 간격 단계, 날짜 경계, 스펠링 채점·힌트 정책, 연속 학습일·정답률·암기율 계산 |
-| [아키텍처 및 DB 스키마](아키텍처-및-DB-스키마) | 기술 스택, 저장소·패키지 구조와 계층 규칙, 수동 DI, Room DB v1→v4 테이블·마이그레이션, 기초 단어장 시드와 `SharedPreferences`(퀴즈 방식·학습자 프로필), 테스트 198개, 빌드·CI |
-| [릴리스 히스토리](릴리스-히스토리) | `v0.0.1` \~ `v0.7.0` 릴리스 태그·날짜·주요 변경사항 |
+| 페이지 | 정본 문서 | 내용 |
+| --- | --- | --- |
+| [학습 가이드](학습-가이드) | [`docs/study-guide.ko.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/study-guide.ko.md) | 처음 실행 때 만들어지는 기초 단어장 4권, 홈 화면과 학습자 프로필(이름·사진 크롭), 단어장 관리, 단어 추가와 클립보드 JSON 채우기, CSV 가져오기·내보내기, 플래시카드와 TTS 발음, 4지선다·스펠링 퀴즈, 오답 노트와 집중 복습, 오늘의 복습, 학습 통계, 언어 설정 |
+| [SRS 복습 및 통계 규칙](SRS-복습-및-통계-규칙) | [`docs/srs-and-stats-rules.ko.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/srs-and-stats-rules.ko.md) | 복습 간격 단계, 날짜 경계, 스펠링 채점·힌트 정책, 연속 학습일·정답률·암기율 계산 |
+| [아키텍처 및 DB 스키마](아키텍처-및-DB-스키마) | [`docs/architecture.ko.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/architecture.ko.md) | 기술 스택, 저장소·패키지 구조와 계층 규칙, 수동 DI, Room DB v1→v4 테이블·마이그레이션, 기초 단어장 시드와 `SharedPreferences`(퀴즈 방식·학습자 프로필), 테스트 198개, 빌드·CI |
+| [릴리스 히스토리](릴리스-히스토리) | [`docs/release-history.ko.md`](https://github.com/hanjoongcho/vocabook/blob/main/docs/release-history.ko.md) | `v0.0.1` \~ `v0.10.0` 릴리스 태그·날짜·주요 변경사항 |
 
 ## 설치
 
@@ -44,7 +47,7 @@
 
 ## 이 위키의 기준
 
-모든 수치·규칙·날짜는 2026-12-16 기준 `hanjoongcho/vocabook` `origin/main`의 실제 코드와 GitHub 릴리스 데이터를 직접 확인해 작성했습니다. 코드는 `v0.7.0` 릴리스의 커밋 `d4cb1c4`에서 확인했습니다(`origin/main`과 같은 커밋, `versionCode` 8, JVM 테스트 198개). 코드와 위키가 어긋나면 코드가 기준입니다.
+이 위키는 저장소 `docs/` 정본 문서를 열람용으로 요약한 미러입니다. 모든 수치·규칙·날짜의 기준은 2026-12-23 `hanjoongcho/vocabook` `origin/main`(커밋 `2ee2ff9`, `v0.10.0`, `versionCode` 11, JVM 테스트 198개)의 코드와 저장소 문서, GitHub 릴리스 데이터입니다. 위키와 저장소 문서가 어긋나면 저장소 문서가 기준입니다.
 
 - 저장소: <https://github.com/hanjoongcho/vocabook>
 - 이슈: <https://github.com/hanjoongcho/vocabook/issues>
